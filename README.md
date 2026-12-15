@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 中涛通信（ZHTEL）企业官网
 
 基于 Next.js 14（App Router）+ TypeScript + Tailwind CSS 构建的静态企业官网，全站静态生成（SSG），可直接部署至 Vercel 免费计划。
@@ -65,3 +66,6 @@ zhtel-web/
 2. 在 Vercel 导入该仓库，框架自动识别为 Next.js；
 3. 在域名设置中绑定 `zhtel.com`，自动签发 HTTPS 证书；
 4. 每次 `git push` 自动触发构建与部署。
+=======
+# zhongtao
+>>>>>>> e9ee72f0767bea59b0ef570b5f55fca2fc59a6cb
