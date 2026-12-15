@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1e3a8a;
+  --brand-soft: #60a5fa;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+/* 统一焦点可见性：键盘导航清晰可辨 */
+:focus-visible {
+  outline: 2px solid var(--brand-soft);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: rgb(37 99 235 / 0.18);
+}
+
+/* 尊重用户减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  /* 按钮基础 */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-all duration-200 ease-smooth focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-800 text-white hover:bg-brand-700 active:bg-brand-900;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700 hover:shadow-card active:bg-slate-50;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/40 text-white hover:bg-white/10 active:bg-white/20;
+  }
+  .btn-light {
+    @apply btn bg-white text-brand-900 hover:bg-brand-50 active:bg-brand-100;
+  }
+
+  /* 卡片 */
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-200 ease-smooth;
+  }
+  .card-hover {
+    @apply card hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card-hover;
+  }
+
+  /* 链接 */
+  .link-muted {
+    @apply text-sm text-slate-600 transition-colors duration-200 hover:text-brand-700;
+  }
+}
+
+/* 图片统一裁切辅助 */
+.img-cover {
+  @apply w-full object-cover;
+}
